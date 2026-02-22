@@ -6,14 +6,15 @@ const orderSchema = new mongoose.Schema({
     {
       name: String,
       price: Number,
-      quantity: Number
-    }
+      quantity: Number,
+      retailerId: String,
+    },
   ],
   total: Number,
   status: {
     type: String,
-    default: "Pending"
-  }
+    default: "Pending",
+  },
 });
 
 module.exports = mongoose.model("Order", orderSchema);
