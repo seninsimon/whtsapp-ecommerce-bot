@@ -8,7 +8,11 @@ const productSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "Category"
   },
-  inStock: { type: Boolean, default: true }
+  inStock: { type: Boolean, default: true },
+
+  // 🔥 NEW FIELDS
+  metaProductId: String,
+  retailerId: String
 });
 
 module.exports = mongoose.model("Product", productSchema);
