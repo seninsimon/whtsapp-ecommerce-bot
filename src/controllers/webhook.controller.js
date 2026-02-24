@@ -9,7 +9,7 @@ const {
   sendListMessage
 } = require("../services/whatspp.service");
 
-// 🔹 VERIFY WEBHOOK
+// VERIFY WEBHOOK
 const verifyWebhook = (req, res) => {
   const mode = req.query["hub.mode"];
   const token = req.query["hub.verify_token"];
@@ -21,7 +21,7 @@ const verifyWebhook = (req, res) => {
   return res.sendStatus(403);
 };
 
-// 🔹 HANDLE MESSAGES
+// HANDLE MESSAGES
 const handleWebhook = async (req, res) => {
   res.sendStatus(200); // respond immediately to Meta
 
@@ -40,9 +40,9 @@ const handleWebhook = async (req, res) => {
     const listReply =
       message.interactive?.list_reply?.id;
 
-    // =========================
-    // 1️⃣ User says HI → Show Categories
-    // =========================
+ 
+    //  User says HI → Show Categories
+
     if (text === "hi") {
       const categories = await Category.find();
 
@@ -62,9 +62,9 @@ const handleWebhook = async (req, res) => {
       );
     }
 
-    // =========================
-    // 2️⃣ Category Selected
-    // =========================
+  
+    //  Category Selected
+
     if (buttonReply?.startsWith("cat_")) {
       const categoryId = buttonReply.split("_")[1];
 
@@ -95,9 +95,9 @@ const handleWebhook = async (req, res) => {
       );
     }
 
-    // =========================
-    // 3️⃣ Product Selected
-    // =========================
+
+    // Product Selected
+
     if (listReply?.startsWith("prod_")) {
       const productId = listReply.split("_")[1];
 
@@ -121,9 +121,9 @@ const handleWebhook = async (req, res) => {
       );
     }
 
-    // =========================
-    // 4️⃣ Add More
-    // =========================
+
+    // Add More
+   
     if (buttonReply === "add_more") {
       const categories = await Category.find();
 
@@ -139,9 +139,8 @@ const handleWebhook = async (req, res) => {
       );
     }
 
-    // =========================
-    // 5️⃣ Checkout
-    // =========================
+    //  Checkout
+  
     if (buttonReply === "checkout") {
       const cart = await Cart.findOne({ phone }).populate(
         "items.product"
